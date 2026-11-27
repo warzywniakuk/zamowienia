@@ -4,7 +4,7 @@
 <title>Warzywniak UK – zamówienie z wysyłką</title>
 <meta name="description" content="Polskie ziemniaki, box warzywny i dodatki świąteczne z wysyłką kurierem pod drzwi w całym UK.">
 <meta property="og:title" content="Warzywniak UK – zamów na święta z wysyłką">
-<meta property="og:description" content="Ziemniaki Anna i Vineta 14 kg, box warzywny z dodatkami (kapusta, czosnek, susz, grzyby). Zamówienia do piątku 4 grudnia, pakowanie 14–15 grudnia ze świeżej dostawy.">
+<meta property="og:description" content="Ziemniaki Anna i Vineta 14 kg, burak i marchew 13 kg, box warzywny z dodatkami (kapusta, czosnek, susz, grzyby). Zamówienia do piątku 4 grudnia, pakowanie 14–15 grudnia ze świeżej dostawy.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
@@ -165,7 +165,9 @@ const KONFIG = {
   wysylkaTekst: '14–15 grudnia',
   ziemniaki: [
     { id: 'anna',   nazwa: 'Ziemniaki Anna',   opis: '14 kg', cena: 20 },
-    { id: 'vineta', nazwa: 'Ziemniaki Vineta', opis: '14 kg', cena: 20 }
+    { id: 'vineta', nazwa: 'Ziemniaki Vineta', opis: '14 kg', cena: 20 },
+    { id: 'burak',   nazwa: 'Burak',            opis: '13 kg', cena: 16 },
+    { id: 'marchew', nazwa: 'Marchew',          opis: '13 kg', cena: 16 }
   ],
   warzywny: { cena: 20, waga: 11, limit: 14.7 },
   maly: { limit: 4.5 },
@@ -185,7 +187,8 @@ const F = KONFIG.firma, D = KONFIG.dodatki, MAX = KONFIG.max;
 const $ = id => document.getElementById(id);
 const fmt = n => '£' + n.toFixed(2);
 const kg = n => (Math.round(n * 10) / 10).toFixed(1).replace('.', ',') + ' kg';
-const st = { anna: 0, vineta: 0, warzywny: { ile: 0, d: {} }, maly: { ile: 0, d: {} } };
+const st = { warzywny: { ile: 0, d: {} }, maly: { ile: 0, d: {} } };
+KONFIG.ziemniaki.forEach(p => { st[p.id] = 0; });
 D.forEach(x => { st.warzywny.d[x.id] = 0; st.maly.d[x.id] = 0; });
 
 function stepper(cls) {
@@ -272,7 +275,7 @@ function wagaBoxa(k) { let w = k === 'warzywny' ? KONFIG.warzywny.waga : 0; D.fo
 function cenaDod(k) { let c = 0; D.forEach(x => c += st[k].d[x.id] * x.cena); return c; }
 
 function odswiez() {
-  ['anna', 'vineta'].forEach(id => {
+  KONFIG.ziemniaki.map(p => p.id).forEach(id => {
     const c = $('c-' + id); c.querySelector('output').textContent = st[id]; c.classList.toggle('on', st[id] > 0);
   });
   ['warzywny', 'maly'].forEach(k => {
@@ -356,7 +359,8 @@ $('send').onclick = () => {
   if (zamkniete()) { odliczaj(); return; }
   if (!sprawdz()) return;
   const btn = $('send'); btn.disabled = true; btn.textContent = 'Wysyłam…';
-  const d = { ziemniaki: { anna: st.anna, vineta: st.vineta },
+  const zi = {}; KONFIG.ziemniaki.forEach(p => { zi[p.id] = st[p.id]; });
+  const d = { ziemniaki: zi,
     warzywny: { ile: st.warzywny.ile, dodatki: Object.assign({}, st.warzywny.d) },
     maly: { ile: st.maly.ile, dodatki: Object.assign({}, st.maly.d) }, www: $('www').value };
   POLA.concat(['uwagi']).forEach(id => d[id] = $(id).value);
