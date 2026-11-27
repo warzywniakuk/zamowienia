@@ -2,13 +2,13 @@
 <html lang="pl">
 <head>
 <title>Warzywniak UK – zamówienie z wysyłką</title>
-<meta name="description" content="Polskie ziemniaki i warzywa z wysyłką kurierem pod drzwi w całym UK.">
-<meta property="og:title" content="Warzywniak UK – zamów z wysyłką">
-<meta property="og:description" content="Ziemniaki Anna, Vineta i box warzyw 14 kg – wysyłka kurierem pod drzwi w całym UK.">
+<meta name="description" content="Polskie ziemniaki, box warzywny i dodatki świąteczne z wysyłką kurierem pod drzwi w całym UK.">
+<meta property="og:title" content="Warzywniak UK – zamów na święta z wysyłką">
+<meta property="og:description" content="Ziemniaki Anna i Vineta 14 kg, box warzywny z dodatkami (kapusta, czosnek, susz, grzyby). Zamówienia do piątku 4 grudnia, pakowanie 14–15 grudnia ze świeżej dostawy.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  :root { --g:#2E6B4F; --g2:#e8f3ec; --t:#1f2a24; --m:#5d6b63; --b:#d7e2db; --r:#b42318; --bg:#f6f8f6; }
+  :root { --g:#2E6B4F; --g2:#e8f3ec; --t:#1f2a24; --m:#5d6b63; --b:#d7e2db; --r:#b42318; --bg:#f6f8f6; --y:#fff7e0; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--t); background:var(--bg); font-size:16px; line-height:1.45; }
   .wrap { max-width:620px; margin:0 auto; padding:16px 16px 140px; }
@@ -16,26 +16,52 @@
   header .in { max-width:620px; margin:0 auto; }
   header h1 { margin:0; font-size:24px; }
   header p { margin:4px 0 0; opacity:.9; font-size:15px; }
-  .info { background:#fff7e0; border:1px solid #f0d58a; border-radius:10px; padding:12px 14px; margin:16px 0; font-size:15px; }
-  .info b { display:block; }
+  .info { background:var(--y); border:1px solid #f0d58a; border-radius:10px; padding:12px 14px; margin:16px 0; font-size:15px; }
+  .info ul { margin:6px 0 0; padding-left:20px; }
+  .info li { margin:2px 0; }
+  .cd { font-weight:700; color:#8a5a00; }
   h2 { font-size:18px; margin:24px 0 10px; }
-  .card { background:#fff; border:1px solid var(--b); border-radius:12px; padding:14px; margin-bottom:10px; display:flex; align-items:center; gap:12px; }
-  .card .opis { flex:1; min-width:0; }
-  .card .n { font-weight:600; font-size:16px; }
-  .card .s { color:var(--m); font-size:14px; }
-  .card .c { font-size:14px; margin-top:2px; }
+  .card { background:#fff; border:1px solid var(--b); border-radius:12px; padding:14px; margin-bottom:10px; }
   .card.on { border-color:var(--g); box-shadow:0 0 0 1px var(--g) inset; }
-  .step { display:flex; align-items:center; gap:6px; }
-  .step button { width:40px; height:40px; border-radius:50%; border:1px solid var(--b); background:#fff; font-size:22px; line-height:1; color:var(--g); cursor:pointer; }
+  .top { display:flex; align-items:center; gap:12px; }
+  .opis { flex:1; min-width:0; }
+  .n { font-weight:600; font-size:16px; }
+  .s { color:var(--m); font-size:14px; }
+  .c { font-size:14px; margin-top:2px; }
+  .step { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+  .step button { width:40px; height:40px; border-radius:50%; border:1px solid var(--b); background:#fff; font-size:22px; line-height:1; color:var(--g); cursor:pointer; padding:0; }
   .step button:active { background:var(--g2); }
+  .step button.off { color:#c5cec8; border-color:#e6ebe8; background:#f7f8f7; }
   .step output { width:28px; text-align:center; font-weight:600; font-size:18px; }
+  .step.sm button { width:34px; height:34px; font-size:19px; }
+  .step.sm output { width:24px; font-size:16px; }
+  .dod { display:none; margin-top:12px; border-top:1px dashed var(--b); padding-top:10px; }
+  .card.on .dod { display:block; }
+  .dod .t { font-weight:600; font-size:15px; }
+  .dod .t small { display:block; font-weight:400; color:var(--m); font-size:13px; }
+  .it { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #eef2ef; }
+  .it:last-of-type { border-bottom:0; }
+  .it .opis .n { font-size:15px; font-weight:500; }
+  .it .opis .s { font-size:13px; }
+  .meter { margin:10px 0 4px; }
+  .meter .lb { display:flex; justify-content:space-between; font-size:13px; color:var(--m); }
+  .meter .lb b { color:var(--t); }
+  .meter .tr { height:10px; background:#e9eeea; border-radius:6px; overflow:hidden; margin-top:4px; }
+  .meter .fl { height:100%; background:var(--g); border-radius:6px; transition:width .2s; }
+  .meter.full .fl { background:#c77700; }
+  .lim { display:none; background:var(--y); border:1px solid #f0d58a; color:#6b4600; border-radius:8px; padding:8px 10px; font-size:14px; margin-top:8px; }
+  .lim.show { display:block; }
+  .ppl { font-size:14px; margin-top:8px; color:var(--m); }
+  .ppl b { color:var(--t); }
   label { display:block; font-size:14px; color:var(--m); margin:12px 0 4px; }
   input, textarea { width:100%; padding:12px; font-size:16px; border:1px solid var(--b); border-radius:8px; background:#fff; color:var(--t); font-family:inherit; }
   input:focus, textarea:focus { outline:2px solid var(--g); border-color:var(--g); }
   .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .err { color:var(--r); font-size:14px; margin-top:4px; min-height:0; }
+  .err { color:var(--r); font-size:14px; margin-top:4px; }
   .sum { background:#fff; border:1px solid var(--b); border-radius:12px; padding:14px; margin-top:20px; }
   .line { display:flex; justify-content:space-between; gap:10px; padding:4px 0; font-size:15px; }
+  .line span:last-child { white-space:nowrap; }
+  .line.sub { font-size:14px; color:var(--m); padding-left:12px; }
   .line.tot { border-top:1px solid var(--b); margin-top:6px; padding-top:10px; font-size:19px; font-weight:700; }
   .muted { color:var(--m); font-size:14px; }
   .bar { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--b); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
@@ -46,7 +72,7 @@
   .btn { background:var(--g); color:#fff; border:0; border-radius:10px; padding:14px 18px; font-size:16px; font-weight:600; cursor:pointer; }
   .btn[disabled] { opacity:.6; cursor:default; }
   .hp { position:absolute; left:-5000px; }
-  #ok { display:none; }
+  #ok, #zamk { display:none; }
   .big { font-size:34px; font-weight:800; color:var(--g); margin:4px 0 0; }
   .bank { background:#fff; border:2px solid var(--g); border-radius:12px; padding:6px 14px; margin:14px 0; }
   .bank .r { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid var(--b); }
@@ -61,10 +87,14 @@
 <body>
 <header><div class="in">
   <h1>Warzywniak UK</h1>
-  <p>Polskie ziemniaki i warzywa z wysyłką kurierem pod drzwi w całym UK</p>
+  <p>Polskie ziemniaki i warzywa na święta – wysyłka kurierem pod drzwi w całym UK</p>
 </div></header>
 
 <div class="wrap">
+  <div id="zamk">
+    <div class="info" style="font-size:16px"><b>Zamówienia na tę edycję są już zamknięte.</b><br>Dziękujemy! Śledź nas na Facebooku – damy znać o kolejnej wysyłce.</div>
+  </div>
+
   <div id="form">
     <div class="info" id="infoTop"></div>
 
@@ -126,53 +156,170 @@
 </div></div>
 
 <script>
-const KONFIG = {"firma": {"nazwa": "Warzywniak UK", "odbiorca": "WarzywniakUK LTD", "sortCode": "30-54-66", "nrKonta": "22957263", "wysylka": 6, "start": "Zamówienia realizujemy od 8/9 listopada.", "platnosc": "Paczkę pakujemy i wysyłamy dopiero po zaksięgowaniu przelewu na konto firmowe."}, "produkty": [{"id": "anna", "nazwa": "Ziemniaki Anna", "opis": "14 kg", "cena": 20}, {"id": "vineta", "nazwa": "Ziemniaki Vineta", "opis": "14 kg", "cena": 20}, {"id": "warzywa", "nazwa": "Box warzyw", "opis": "14 kg – marchew, burak, cebula", "cena": 20}], "max": 10};
+// ======== USTAWIENIA (te same ceny muszą być w Apps Script) ========
+const KONFIG = {
+  firma: { odbiorca: 'WarzywniakUK LTD', sortCode: '30-54-66', nrKonta: '22957263', wysylkaDuzy: 6, wysylkaMaly: 5 },
+  koniec: Date.UTC(2026, 11, 4, 12, 0, 0),
+  koniecTekst: 'piątku 4 grudnia, godz. 12:00',
+  wplataTekst: 'niedzieli 6 grudnia',
+  wysylkaTekst: '14–15 grudnia',
+  ziemniaki: [
+    { id: 'anna',   nazwa: 'Ziemniaki Anna',   opis: '14 kg', cena: 20 },
+    { id: 'vineta', nazwa: 'Ziemniaki Vineta', opis: '14 kg', cena: 20 }
+  ],
+  warzywny: { cena: 20, waga: 11, limit: 14.7 },
+  maly: { limit: 4.5 },
+  dodatki: [
+    { id: 'kiszona', nazwa: 'Kapusta kiszona', opis: '1 kg',       waga: 1.0, cena: 3 },
+    { id: 'kapusta', nazwa: 'Główka kapusty',  opis: 'ok. 2–3 kg', waga: 2.5, cena: 4 },
+    { id: 'czosnek', nazwa: 'Czosnek',         opis: '5 główek',   waga: 0.3, cena: 4 },
+    { id: 'susz',    nazwa: 'Susz wigilijny',  opis: '200 g',      waga: 0.2, cena: 2 },
+    { id: 'grzyby',  nazwa: 'Grzyby suszone',  opis: '100 g',      waga: 0.1, cena: 11 }
+  ],
+  max: 10
+};
 const API = "https://script.google.com/macros/s/AKfycbzZNvzlKLMlSDKNAqYE_DikokyUtYShru-mf5TaYjvtDqFu6ftw6Mu_YcyJx70kXf0/exec";
-const F = KONFIG.firma, P = KONFIG.produkty, MAX = KONFIG.max;
-const il = {};
+// ===================================================================
+
+const F = KONFIG.firma, D = KONFIG.dodatki, MAX = KONFIG.max;
 const $ = id => document.getElementById(id);
 const fmt = n => '£' + n.toFixed(2);
+const kg = n => (Math.round(n * 10) / 10).toFixed(1).replace('.', ',') + ' kg';
+const st = { anna: 0, vineta: 0, warzywny: { ile: 0, d: {} }, maly: { ile: 0, d: {} } };
+D.forEach(x => { st.warzywny.d[x.id] = 0; st.maly.d[x.id] = 0; });
 
-$('infoTop').innerHTML = '<b>' + F.start + '</b>' + F.platnosc +
-  ' Każdy box to osobna paczka, wysyłka kurierem pod drzwi: ' + fmt(F.wysylka) + ' za box.';
-$('infoPay').textContent = 'Płatność przelewem. Po kliknięciu „Zamawiam” zobaczysz dokładną kwotę i dane do przelewu. ' + F.platnosc;
+function stepper(cls) {
+  return '<div class="step ' + (cls || '') + '"><button type="button" aria-label="mniej">−</button><output>0</output>' +
+         '<button type="button" aria-label="więcej">+</button></div>';
+}
 
-P.forEach(p => {
-  il[p.id] = 0;
+// --- informacja na górze + odliczanie ---
+function infoTop() {
+  return '<b>Zamówienia składamy do ' + KONFIG.koniecTekst + '</b> <span class="cd" id="cd"></span><ul>' +
+    '<li>Wpłata przelewem do <b>' + KONFIG.wplataTekst + '</b> – nieopłacone zamówienia anulujemy.</li>' +
+    '<li>Paczki pakujemy <b>' + KONFIG.wysylkaTekst + '</b>, ze świeżej dostawy.</li>' +
+    '<li>Paczki pakujemy dopiero po zaksięgowaniu wpłaty.</li>' +
+    '<li>Każdy box to osobna paczka: ' + fmt(F.wysylkaDuzy) + ' za duży box, ' + fmt(F.wysylkaMaly) + ' za box dodatków.</li></ul>';
+}
+$('infoTop').innerHTML = infoTop();
+$('infoPay').textContent = 'Płatność przelewem do ' + KONFIG.wplataTekst + '. Po kliknięciu „Zamawiam” zobaczysz dokładną kwotę i dane do przelewu.';
+
+function zamkniete() { return Date.now() >= KONFIG.koniec; }
+function odliczaj() {
+  if (zamkniete()) {
+    if ($('ok').style.display !== 'block') { $('form').style.display = 'none'; $('bar').style.display = 'none'; $('zamk').style.display = 'block'; }
+    return;
+  }
+  const ms = KONFIG.koniec - Date.now(), dni = Math.floor(ms / 864e5), godz = Math.floor(ms % 864e5 / 36e5), min = Math.floor(ms % 36e5 / 6e4);
+  const el = $('cd'); if (el) el.textContent = '(zostało ' + (dni ? dni + ' dni ' : '') + godz + ' godz.' + (dni ? '' : ' ' + min + ' min') + ')';
+}
+odliczaj(); setInterval(odliczaj, 30000);
+
+// --- ziemniaki ---
+KONFIG.ziemniaki.forEach(p => {
   const d = document.createElement('div');
   d.className = 'card'; d.id = 'c-' + p.id;
-  d.innerHTML = '<div class="opis"><div class="n"></div><div class="s"></div><div class="c"></div></div>' +
-    '<div class="step"><button type="button" aria-label="mniej">−</button><output>0</output>' +
-    '<button type="button" aria-label="więcej">+</button></div>';
+  d.innerHTML = '<div class="top"><div class="opis"><div class="n"></div><div class="s"></div><div class="c"></div></div>' + stepper() + '</div>';
   d.querySelector('.n').textContent = p.nazwa;
   d.querySelector('.s').textContent = p.opis;
-  d.querySelector('.c').textContent = fmt(p.cena) + ' + wysyłka ' + fmt(F.wysylka);
-  const [minus, plus] = d.querySelectorAll('button');
-  minus.onclick = () => zmien(p.id, -1);
-  plus.onclick = () => zmien(p.id, 1);
+  d.querySelector('.c').textContent = fmt(p.cena) + ' + wysyłka ' + fmt(F.wysylkaDuzy);
+  const [minus, plus] = d.querySelectorAll('.step button');
+  minus.onclick = () => { st[p.id] = Math.max(0, st[p.id] - 1); odswiez(); };
+  plus.onclick = () => { st[p.id] = Math.min(MAX, st[p.id] + 1); odswiez(); };
   $('produkty').appendChild(d);
 });
 
-function zmien(id, o) {
-  il[id] = Math.max(0, Math.min(MAX, il[id] + o));
-  const c = $('c-' + id);
-  c.querySelector('output').textContent = il[id];
-  c.classList.toggle('on', il[id] > 0);
+// --- boxy z dodatkami ---
+function boxZDodatkami(klucz, nazwa, opis, cenaTekst, tytulDod) {
+  const d = document.createElement('div');
+  d.className = 'card'; d.id = 'c-' + klucz;
+  d.innerHTML = '<div class="top"><div class="opis"><div class="n">' + nazwa + '</div><div class="s">' + opis + '</div><div class="c">' + cenaTekst +
+    '</div></div>' + stepper() + '</div><div class="dod"><div class="t">' + tytulDod + '</div>' +
+    D.map(x => '<div class="it" data-id="' + x.id + '"><div class="opis"><div class="n">' + x.nazwa + ' – ' + fmt(x.cena) +
+      '</div><div class="s">' + x.opis + '</div></div>' + stepper('sm') + '</div>').join('') +
+    '<div class="meter"><div class="lb"><span>Waga boxa</span><b class="mw"></b></div><div class="tr"><div class="fl"></div></div></div>' +
+    '<div class="lim"></div><div class="ppl"></div></div>';
+  const [minus, plus] = d.querySelectorAll('.top .step button');
+  minus.onclick = () => { st[klucz].ile = Math.max(0, st[klucz].ile - 1); odswiez(); };
+  plus.onclick = () => { st[klucz].ile = Math.min(MAX, st[klucz].ile + 1); odswiez(); };
+  d.querySelectorAll('.it').forEach(it => {
+    const x = D.find(y => y.id === it.dataset.id);
+    const [m, p] = it.querySelectorAll('button');
+    m.onclick = () => { if (st[klucz].d[x.id] > 0) st[klucz].d[x.id]--; d.querySelector('.lim').classList.remove('show'); odswiez(); };
+    p.onclick = () => {
+      const limit = KONFIG[klucz].limit, w = wagaBoxa(klucz);
+      if (w + x.waga > limit + 1e-9) {
+        const lim = d.querySelector('.lim');
+        lim.innerHTML = '<b>Box może ważyć maksymalnie ' + kg(limit) + '</b> – reszta wagi to karton i opakowanie. ' +
+          x.nazwa + ' (' + kg(x.waga) + ') już się nie zmieści. ' +
+          (klucz === 'warzywny' ? 'Możesz dobrać osobny „Box dodatków” poniżej.' : 'Możesz dodać drugi box dodatków (przycisk + przy boxie).');
+        lim.classList.add('show');
+        return;
+      }
+      st[klucz].d[x.id]++; odswiez();
+    };
+  });
+  $('produkty').appendChild(d);
+}
+boxZDodatkami('warzywny', 'Box warzywny', 'Baza 11 kg: marchew 3 kg, burak 3 kg, cebula 3 kg, pietruszka 2 kg',
+  fmt(KONFIG.warzywny.cena) + ' + wysyłka ' + fmt(F.wysylkaDuzy) + ' • możesz dobrać dodatki do ' + kg(KONFIG.warzywny.limit),
+  'Dodatki do boxa warzywnego<small>Do każdego boxa warzywnego (jeśli bierzesz 2 boxy, dodatki są w obu).</small>');
+boxZDodatkami('maly', 'Box dodatków', 'Mały karton tylko z dodatkami – do ' + kg(KONFIG.maly.limit),
+  'Płacisz za to, co wybierzesz + wysyłka ' + fmt(F.wysylkaMaly),
+  'Co włożyć do boxa dodatków?<small>Wybierz produkty – maksymalnie ' + kg(KONFIG.maly.limit) + ' w jednym boxie.</small>');
+
+function wagaBoxa(k) { let w = k === 'warzywny' ? KONFIG.warzywny.waga : 0; D.forEach(x => w += st[k].d[x.id] * x.waga); return w; }
+function cenaDod(k) { let c = 0; D.forEach(x => c += st[k].d[x.id] * x.cena); return c; }
+
+function odswiez() {
+  ['anna', 'vineta'].forEach(id => {
+    const c = $('c-' + id); c.querySelector('output').textContent = st[id]; c.classList.toggle('on', st[id] > 0);
+  });
+  ['warzywny', 'maly'].forEach(k => {
+    const c = $('c-' + k), b = st[k], limit = KONFIG[k].limit, w = wagaBoxa(k);
+    c.querySelector('.top output').textContent = b.ile;
+    c.classList.toggle('on', b.ile > 0);
+    c.querySelectorAll('.it').forEach(it => {
+      const x = D.find(y => y.id === it.dataset.id);
+      it.querySelector('output').textContent = b.d[x.id];
+      it.querySelectorAll('button')[1].classList.toggle('off', w + x.waga > limit + 1e-9);
+    });
+    c.querySelector('.mw').textContent = kg(w) + ' / ' + kg(limit);
+    c.querySelector('.fl').style.width = Math.min(100, w / limit * 100) + '%';
+    c.querySelector('.meter').classList.toggle('full', D.every(x => w + x.waga > limit + 1e-9));
+    const cena = (k === 'warzywny' ? KONFIG.warzywny.cena : 0) + cenaDod(k);
+    c.querySelector('.ppl').innerHTML = 'Jeden box: <b>' + fmt(cena) + '</b> + wysyłka ' + fmt(k === 'warzywny' ? F.wysylkaDuzy : F.wysylkaMaly) +
+      (b.ile > 1 ? ' • razem ' + b.ile + ' boxy: <b>' + fmt(cena * b.ile) + '</b>' : '');
+  });
   $('eBoxy').textContent = '';
   licz();
 }
 
 function policz() {
-  let boxy = 0, towar = 0; const poz = [];
-  P.forEach(p => { const n = il[p.id]; if (n > 0) { boxy += n; towar += n * p.cena; poz.push([n + ' × ' + p.nazwa + ' ' + p.opis, n * p.cena]); } });
-  const wys = boxy * F.wysylka;
-  return { boxy, towar, wys, razem: towar + wys, poz };
+  const poz = []; let towar = 0, duze = 0, male = 0;
+  const dodaj = (t, k, sub) => { poz.push([t, k, sub]); towar += k; };
+  KONFIG.ziemniaki.forEach(p => { if (st[p.id]) { dodaj(st[p.id] + ' × ' + p.nazwa + ' ' + p.opis, st[p.id] * p.cena); duze += st[p.id]; } });
+  const bw = st.warzywny;
+  if (bw.ile) {
+    duze += bw.ile;
+    dodaj(bw.ile + ' × Box warzywny (11 kg)', bw.ile * KONFIG.warzywny.cena);
+    D.forEach(x => { if (bw.d[x.id]) dodaj('+ ' + bw.d[x.id] * bw.ile + ' × ' + x.nazwa + ' ' + x.opis, bw.d[x.id] * bw.ile * x.cena, 1); });
+  }
+  const bm = st.maly;
+  if (bm.ile && wagaBoxa('maly') > 0) {
+    male = bm.ile;
+    dodaj(bm.ile + ' × Box dodatków:', 0);
+    D.forEach(x => { if (bm.d[x.id]) dodaj('+ ' + bm.d[x.id] * bm.ile + ' × ' + x.nazwa + ' ' + x.opis, bm.d[x.id] * bm.ile * x.cena, 1); });
+  }
+  const wys = duze * F.wysylkaDuzy + male * F.wysylkaMaly;
+  const wysOpis = [duze ? duze + ' × ' + fmt(F.wysylkaDuzy) : '', male ? male + ' × ' + fmt(F.wysylkaMaly) : ''].filter(Boolean).join(' + ');
+  return { paczki: duze + male, towar, wys, wysOpis, razem: towar + wys, poz };
 }
 
 function tabela(w) {
-  if (!w.boxy) return '<div class="muted">Nie wybrano jeszcze żadnego boxa.</div>';
-  return w.poz.map(r => '<div class="line"><span>' + r[0] + '</span><span>' + fmt(r[1]) + '</span></div>').join('') +
-    '<div class="line"><span>Wysyłka kurierem pod drzwi: ' + w.boxy + ' × ' + fmt(F.wysylka) + '</span><span>' + fmt(w.wys) + '</span></div>' +
+  if (!w.paczki) return '<div class="muted">Nie wybrano jeszcze żadnego boxa.</div>';
+  return w.poz.map(r => '<div class="line' + (r[2] ? ' sub' : '') + '"><span>' + r[0] + '</span><span>' + (r[1] || r[2] ? fmt(r[1]) : '') + '</span></div>').join('') +
+    '<div class="line"><span>Wysyłka kurierem pod drzwi: ' + w.wysOpis + '</span><span>' + fmt(w.wys) + '</span></div>' +
     '<div class="line tot"><span>Razem do zapłaty</span><span>' + fmt(w.razem) + '</span></div>';
 }
 
@@ -180,9 +327,9 @@ function licz() {
   const w = policz();
   $('sum').innerHTML = tabela(w);
   $('barKwota').textContent = fmt(w.razem);
-  $('barSmall').textContent = w.boxy ? 'Do zapłaty (' + w.boxy + (w.boxy === 1 ? ' box' : (w.boxy < 5 ? ' boxy' : ' boxów')) + ')' : 'Do zapłaty';
+  $('barSmall').textContent = w.paczki ? 'Do zapłaty (' + w.paczki + (w.paczki === 1 ? ' paczka' : (w.paczki < 5 ? ' paczki' : ' paczek')) + ')' : 'Do zapłaty';
 }
-licz();
+odswiez();
 
 const POLA = ['imie', 'email', 'telefon', 'ulica', 'miasto', 'postcode'];
 POLA.forEach(id => $(id).addEventListener('input', () => { $('e-' + id).textContent = ''; }));
@@ -191,7 +338,10 @@ function sprawdz() {
   let ok = true;
   const v = id => $(id).value.trim();
   const blad = (id, t) => { $('e-' + id).textContent = t; if (ok) $(id).focus(); ok = false; };
-  if (!policz().boxy) { $('eBoxy').textContent = 'Wybierz przynajmniej jeden box (przycisk +).'; $('produkty').scrollIntoView({ behavior: 'smooth' }); ok = false; }
+  const bProd = t => { $('eBoxy').textContent = t; $('produkty').scrollIntoView({ behavior: 'smooth' }); ok = false; };
+  if (st.maly.ile && wagaBoxa('maly') === 0) bProd('Wybierz, co ma być w boxie dodatków (przyciski + przy produktach).');
+  else if (!policz().paczki) bProd('Wybierz przynajmniej jeden box (przycisk +).');
+  if (!ok) return false;
   if (v('imie').length < 3) blad('imie', 'Wpisz imię i nazwisko.');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) blad('email', 'Wpisz poprawny adres e-mail.');
   if (v('telefon').replace(/\D/g, '').length < 10) blad('telefon', 'Wpisz poprawny numer telefonu, np. 07700 900123.');
@@ -203,16 +353,16 @@ function sprawdz() {
 
 $('send').onclick = () => {
   $('eSend').textContent = '';
+  if (zamkniete()) { odliczaj(); return; }
   if (!sprawdz()) return;
   const btn = $('send'); btn.disabled = true; btn.textContent = 'Wysyłam…';
-  const d = { ilosci: Object.assign({}, il), www: $('www').value };
+  const d = { ziemniaki: { anna: st.anna, vineta: st.vineta },
+    warzywny: { ile: st.warzywny.ile, dodatki: Object.assign({}, st.warzywny.d) },
+    maly: { ile: st.maly.ile, dodatki: Object.assign({}, st.maly.d) }, www: $('www').value };
   POLA.concat(['uwagi']).forEach(id => d[id] = $(id).value);
   fetch(API, { method: 'POST', body: JSON.stringify(d), redirect: 'follow', credentials: 'omit' })
     .then(res => res.json())
-    .then(r => {
-      if (!r || !r.ok) { pokazBlad(r && r.blad ? r.blad : 'Coś poszło nie tak. Spróbuj ponownie.'); return; }
-      pokazOk(r);
-    })
+    .then(r => { if (!r || !r.ok) { pokazBlad(r && r.blad ? r.blad : 'Coś poszło nie tak. Spróbuj ponownie.'); return; } pokazOk(r); })
     .catch(() => pokazBlad('Brak połączenia albo błąd serwera. Spróbuj ponownie za chwilę.'));
 };
 
@@ -226,8 +376,8 @@ function pokazOk(r) {
   $('form').style.display = 'none'; $('bar').style.display = 'none'; $('ok').style.display = 'block';
   $('okImie').textContent = r.imie.split(' ')[0];
   $('okKwota').textContent = fmt(r.razem);
-  $('okSum').innerHTML = tabela({ boxy: r.boxy, towar: r.towar, wys: r.wysylka, razem: r.razem,
-    poz: r.pozycje.map(p => [p.n + ' × ' + p.nazwa, p.suma]) });
+  $('okSum').innerHTML = tabela({ paczki: r.paczki, wys: r.wysylka, razem: r.razem, wysOpis: r.wysylkaOpis.replace(/\(box dodatków\)/, '').trim(),
+    poz: r.pozycje.map(p => { const sub = /^\s*\+/.test(p.nazwa); return [p.nazwa.trim(), p.kwota, sub]; }) });
   const rows = [['Kwota', fmt(r.razem)], ['Tytuł przelewu (reference)', r.tytul], ['Odbiorca', F.odbiorca],
                 ['Sort code', F.sortCode], ['Numer konta', F.nrKonta]];
   $('bank').innerHTML = rows.map((x, i) => '<div class="r"><div><div class="k">' + x[0] + '</div><div class="v">' + x[1] +
@@ -239,7 +389,7 @@ function pokazOk(r) {
       document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(t); done(); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(val).then(done, fallback); else fallback();
   });
-  $('okInfo').innerHTML = '<b>' + F.platnosc + '</b><br>' + F.start;
+  $('okInfo').innerHTML = '<b>Wpłać do ' + KONFIG.wplataTekst + '.</b> Paczki pakujemy dopiero po zaksięgowaniu przelewu – nieopłacone zamówienia anulujemy. Paczki pakujemy ' + KONFIG.wysylkaTekst + ', ze świeżej dostawy.';
   $('okMail').textContent = r.mailOk ? 'Wysłaliśmy też potwierdzenie na ' + r.email + ' (sprawdź folder Spam, jeśli go nie widzisz).'
                                      : 'Nie udało się wysłać e-maila z potwierdzeniem – zrób zrzut ekranu tej strony.';
   window.scrollTo(0, 0);
